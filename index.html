@@ -247,6 +247,7 @@
             display: flex; align-items: center; justify-content: space-between; gap: 5px;
         }
         .tool-card-wrapper:hover { background: var(--surface-hover); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); border-color: var(--border-strong); }
+        .tool-card-wrapper.paid-tool { border-color: #b98c46; }
 
         .tool-card {
             display: flex; align-items: center; gap: 15px;
@@ -440,7 +441,7 @@
         const pristineHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
         const featuredData = [
-            { name: "The Ultimate Site - FMHY", url: "https://fmhy.net/video", desc: "Le site ultime pour trouver absolument tout ce que l'on cherche gratuitement sur internet.", fullDesc: "site ultime gratuit trouver films series streaming téléchargement", imgDomain: "fmhy.net", categories: ["Streaming", "Téléchargement"] }
+            { name: "The Ultimate Site - FMHY", url: "https://fmhy.net/video", desc: "Le site ultime pour trouver absolument tout ce que l'on cherche gratuitement sur internet.", fullDesc: "site ultime gratuit trouver films series streaming téléchargement", imgSrc: "data:image/png;base64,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", categories: ["Streaming", "Téléchargement"] }
         ];
 
         const featuredFlexData = [
@@ -450,183 +451,162 @@
 
         const toolsData = [
             { category: "Anonymat", icon: "🕵️", filterText: "Anonymat", title: "Anonymat & Mails", tools: [
-                { name: "IG Story Viewer", url: "https://anonyig.com/en/", shortDesc: "Stories anonymes", fullDesc: "voir story instagram sans compte anonymement" },
+                { name: "ProtonMail", url: "https://proton.me/mail", shortDesc: "Aucune trace", fullDesc: "mail chiffré sécurisé aucune trace" },
                 { name: "Emailnator (Temp)", url: "https://www.emailnator.com/", shortDesc: "Mail temporaire", fullDesc: "mail jetable temporaire" },
+                { name: "TempMail CC", url: "https://www.tempemail.cc/", shortDesc: "Boite temporaire", fullDesc: "boite mail temporaire" },
                 { name: "Alt Address", url: "https://altaddress.org/", shortDesc: "Mail permanent", fullDesc: "mail permanent sans inscription" },
                 { name: "Mail Anonyme", url: "https://www.mailfreeonline.com/free-anonymous-email", shortDesc: "Envoyer anonymement", fullDesc: "envoyer email sans montrer son adresse" },
-                { name: "ProtonMail", url: "https://proton.me/mail", shortDesc: "Aucune trace", fullDesc: "mail chiffré sécurisé aucune trace" },
+                { name: "SMS8", url: "https://sms8.cc/en/", shortDesc: "Recevoir des SMS gratuitement", fullDesc: "recevoir des SMS et codes de vérification en ligne sur des numéros temporaires publics de plusieurs pays, messages visibles par tous et actualisés automatiquement" },
                 { name: "Numéro Temporaire", url: "https://temporarynumber.com/", shortDesc: "SMS jetable", fullDesc: "recevoir sms numéro jetable" },
-                { name: "TempMail CC", url: "https://www.tempemail.cc/", shortDesc: "Boite temporaire", fullDesc: "boite mail temporaire" },
                 { name: "Receive SMS Online", url: "https://www.receivesmsonline.net/", shortDesc: "SMS en ligne", fullDesc: "recevoir sms en ligne gratuit" },
-                { name: "ProtonVPN", url: "https://protonvpn.com/fr/pricing", shortDesc: "VPN sécurisé", fullDesc: "vpn gratuit sécurisé changer ip" },
-                { name: "Mullvad VPN", url: "https://mullvad.net/fr", shortDesc: "VPN anonyme", fullDesc: "vpn sécurisé anonymity paiement cash crypto sans compte" }
+                { name: "IG Story Viewer", url: "https://anonyig.com/en/", shortDesc: "Stories anonymes", fullDesc: "voir story instagram sans compte anonymement" },
+                { name: "Proton VPN", url: "https://protonvpn.com/fr/pricing", shortDesc: "VPN · Freemium", fullDesc: "VPN avec une formule gratuite et des abonnements payants pour des fonctionnalités supplémentaires", paid: true },
+                { name: "Mullvad VPN", url: "https://mullvad.net/fr", shortDesc: "VPN · Payant", fullDesc: "VPN payant axé sur la confidentialité avec un numéro de compte et sans adresse e-mail obligatoire", paid: true }
             ]},
             { category: "Téléchargement", icon: "⬇️", filterText: "Téléchargement", title: "Téléchargement", tools: [
-                { name: "Movie Resources", url: "https://docs.google.com/spreadsheets/d/1GeqjAQKYrSpV8DbutWSx3dOjCZweNowU/edit?gid=2142011590#gid=2142011590", shortDesc: "Répertoire de films", fullDesc: "tableau de ressources cinéma et liens de téléchargement de films, avec titres originaux, réalisateurs et années de sortie" },
-                { name: "Collection Serpotkine", url: "https://docs.google.com/spreadsheets/d/1tFP6lt-NEuAqB3h64_opqEB_SiDPNleIDCW9Y-5OlTU/edit?gid=0#gid=0", shortDesc: "Filmographies par réalisateur", fullDesc: "collection cinéma de @serpotkine1, filmographies classées par réalisateur avec liens de téléchargement, périodes, sous-titres, tailles et notes" },
-                { name: "MinariDrive", url: "https://minaridrive.qzz.io/", shortDesc: "Films & séries HD / REMUX", fullDesc: "collection de films et séries à télécharger, versions 1080p et 4K REMUX, recherche et filtres par genre, année, langue et qualité" },
                 { name: "Multi Downloader", url: "https://oneforalldownloader.com/", shortDesc: "DL multi-sites", fullDesc: "télécharger vidéo depuis n'importe quel site" },
-                { name: "YT DL (Amp4)", url: "https://amp4.cc/", shortDesc: "Vidéos YouTube", fullDesc: "télécharger vidéo youtube" },
-                { name: "YT to MP3", url: "https://ytmp3.biz.pl/", shortDesc: "Audio YouTube", fullDesc: "extraire audio mp3 youtube" },
-                { name: "YT MP3 (CNV)", url: "https://cnvmp3.com/v42", shortDesc: "Convertir YT", fullDesc: "convertir youtube mp3" },
-                { name: "YT DL (Vidssave)", url: "https://vidssave.com/fr/yt", shortDesc: "Sauvegarde YT", fullDesc: "sauvegarder vidéo youtube" },
-                { name: "DL Sous-titres (Downsub)", url: "https://downsub.com/", shortDesc: "Extraire sous-titres", fullDesc: "télécharger sous-titres vidéo" },
-                { name: "DL Sous-titres (YT)", url: "https://www.downloadyoutubesubtitles.com/", shortDesc: "Sous-titres YT", fullDesc: "extraire sous titres youtube" },
-                { name: "Bilibili DL (Loco)", url: "https://www.locoloader.com/bilibili-video-downloader/", shortDesc: "Vidéos Bilibili", fullDesc: "télécharger vidéo bilibili" },
-                { name: "Bilibili DL (Snapany)", url: "https://snapany.com/bilibili", shortDesc: "Rip Bilibili", fullDesc: "sauvegarder bilibili" },
-                { name: "VK DL (Brave)", url: "https://bravedown.com/vk-video-downloader", shortDesc: "Vidéos VK", fullDesc: "télécharger video vkontakte" },
-                { name: "Twitter Video DL", url: "https://videodler.com/fr/fetch", shortDesc: "Vidéos Twitter", fullDesc: "sauvegarder vidéo twitter x" },
-                { name: "Instagram Video DL", url: "https://sssinstagram.com/fr/video-downloader", shortDesc: "Vidéos Instagram", fullDesc: "télécharger vidéo reel instagram" },
-                { name: "Lucida (DL Spotify)", url: "https://lucida.to/", shortDesc: "Musiques Spotify", fullDesc: "télécharger musique spotify mp3" },
-                { name: "VK Video DL", url: "https://vkvideodownload.com/fr/", shortDesc: "Vidéos VK HD", fullDesc: "télécharger vidéo vk hd mp4 gratuit sécurisé sans installation" },
-                { name: "YT DL (Ytdown)", url: "https://app.ytdown.to/fr38/", shortDesc: "Vidéos YouTube", fullDesc: "téléchargeur vidéos youtube gratuit sans inscription mp4" },
                 { name: "Cobalt", url: "https://cobalt.meowing.de/", shortDesc: "DL Multi-médias", fullDesc: "télécharger sauvegarder vidéo audio photo gif multi-sites coller lien" },
                 { name: "Link to Keep", url: "https://linktokeep.com/", shortDesc: "DL multi-plateformes", fullDesc: "télécharger vidéo audio youtube instagram twitter facebook reddit soundcloud vimeo twitch" },
+                { name: "YT DL (Ytdown)", url: "https://app.ytdown.to/fr38/", shortDesc: "Vidéos YouTube", fullDesc: "téléchargeur vidéos youtube gratuit sans inscription mp4" },
+                { name: "YT DL (Amp4)", url: "https://amp4.cc/", shortDesc: "Vidéos YouTube", fullDesc: "télécharger vidéo youtube" },
+                { name: "YT to MP3", url: "https://ytmp3.biz.pl/", shortDesc: "Audio YouTube", fullDesc: "extraire audio mp3 youtube" },
+                { name: "DL Sous-titres (Downsub)", url: "https://downsub.com/", shortDesc: "Extraire sous-titres", fullDesc: "télécharger sous-titres vidéo" },
+                { name: "DL Sous-titres (YT)", url: "https://www.downloadyoutubesubtitles.com/", shortDesc: "Sous-titres YT", fullDesc: "extraire sous titres youtube" },
+                { name: "Bilibili DL (Snapany)", url: "https://snapany.com/bilibili", shortDesc: "Rip Bilibili", fullDesc: "sauvegarder bilibili" },
+                { name: "VK Video DL", url: "https://vkvideodownload.com/fr/", shortDesc: "Vidéos VK HD", fullDesc: "télécharger vidéo vk hd mp4 gratuit sécurisé sans installation" },
+                { name: "SSSTwitter", url: "https://ssstwitter.com/fr", shortDesc: "Vidéos de X / Twitter", fullDesc: "Télécharger des vidéos de publications publiques X Twitter en MP4" },
+                { name: "SnapGram", url: "https://www.snapgram.io/", shortDesc: "Télécharger sur Instagram", fullDesc: "Enregistrer les vidéos, photos, reels, stories et carrousels Instagram" },
+                { name: "Instagram Video DL", url: "https://sssinstagram.com/fr/video-downloader", shortDesc: "Vidéos Instagram", fullDesc: "télécharger vidéo reel instagram" },
                 { name: "Get4All", url: "https://get4all.org/#hosts", shortDesc: "Debrid multi-hébergeurs", fullDesc: "debrid liens premium hébergeurs fichiers rapidgator 1fichier téléchargement direct haute vitesse" },
+                { name: "MinariDrive", url: "https://minaridrive.qzz.io/", shortDesc: "Films & séries HD / REMUX", fullDesc: "collection de films et séries à télécharger, versions 1080p et 4K REMUX, recherche et filtres par genre, année, langue et qualité" },
+                { name: "Movie Resources", url: "https://docs.google.com/spreadsheets/d/1GeqjAQKYrSpV8DbutWSx3dOjCZweNowU/edit?gid=2142011590#gid=2142011590", shortDesc: "Répertoire de films", fullDesc: "tableau de ressources cinéma et liens de téléchargement de films, avec titres originaux, réalisateurs et années de sortie" },
+                { name: "Collection Serpotkine", url: "https://docs.google.com/spreadsheets/d/1tFP6lt-NEuAqB3h64_opqEB_SiDPNleIDCW9Y-5OlTU/edit?gid=0#gid=0", shortDesc: "Filmographies par réalisateur", fullDesc: "collection cinéma de @serpotkine1, filmographies classées par réalisateur avec liens de téléchargement, périodes, sous-titres, tailles et notes" },
                 { name: "KHInsider (OST)", url: "https://downloads.khinsider.com/", shortDesc: "Musiques de jeux", fullDesc: "télécharger musique jeu vidéo ost soundtrack gamerip mp3 lossless gratuit" }
             ]},
             { category: "Streaming", icon: "🍿", filterText: "Streaming", title: "Streaming & Lectures", tools: [
-                { name: "BDplus", url: "https://bdplus.cc/", shortDesc: "BD francophones en ligne", fullDesc: "lire gratuitement des bandes dessinées francophones en ligne sans inscription, catalogue de séries et tomes BD" },
+                { name: "Atlantic", url: "https://atlantic.bz/", shortDesc: "Films et séries en streaming", fullDesc: "Regarder des films et séries en streaming dans le navigateur" },
                 { name: "70 Millimètres", url: "https://70millimetres.fr/", shortDesc: "Streaming légal", fullDesc: "cinéma gratuit streaming légal arte france tv" },
                 { name: "Thought Maybe", url: "https://thoughtmaybe.com/", shortDesc: "Docs radicaux", fullDesc: "streaming documentaires société politique écologie critique pensée radicale" },
-                { name: "WCO TV (Cartoons)", url: "https://www.wco.tv/", shortDesc: "Cartoons", fullDesc: "regarder cartoon dessin animé" },
                 { name: "Anikoto", url: "https://anikototv.to/", shortDesc: "Anime HQ", fullDesc: "regarder anime haute qualité" },
                 { name: "Miruro", url: "https://www.miruro.tv/", shortDesc: "Streaming Anime", fullDesc: "regarder anime streaming" },
                 { name: "Animex", url: "https://animex.one/", shortDesc: "Anime HD sans pubs", fullDesc: "regarder anime streaming hd vostfr sub dub sans pub watchlist synchronisation multi-appareils" },
+                { name: "WCO TV (Cartoons)", url: "https://www.wco.tv/", shortDesc: "Cartoons", fullDesc: "regarder cartoon dessin animé" },
+                { name: "BDplus", url: "https://bdplus.cc/", shortDesc: "BD francophones en ligne", fullDesc: "lire gratuitement des bandes dessinées francophones en ligne sans inscription, catalogue de séries et tomes BD" },
                 { name: "MangaDex", url: "https://mangadex.org/", shortDesc: "Scans traduits", fullDesc: "lire manga scan traduction" },
                 { name: "SushiScan", url: "https://sushiscan.net/", shortDesc: "Manga FR", fullDesc: "manga scan français" },
-                { name: "MangaCodex", url: "https://mangacodex.com/", shortDesc: "Stats & Ventes Manga", fullDesc: "classement oricon ventes manga dvd blu-ray statistiques auteurs" },
                 { name: "MangaKatana", url: "https://mangakatana.com/", shortDesc: "Lecture rapide", fullDesc: "lecture manga rapide" },
-                { name: "Webtoon XYZ", url: "https://www.webtoon.xyz/", shortDesc: "Webtoons en ligne", fullDesc: "lire webtoon en ligne" },
-                { name: "Weeb Central", url: "https://weebcentral.com/", shortDesc: "Scans Webtoon", fullDesc: "webtoon manga scanlation" },
-                { name: "Toonily", url: "https://toonily.com/", shortDesc: "Webtoons EN", fullDesc: "webtoon anglais traduit" },
                 { name: "Comico.moe", url: "https://comico.moe/", shortDesc: "Agrégateur mangas", fullDesc: "lire manga manhwa webtoon scanlation agrégateur sources multiples suivi lecture tracker" },
-                { name: "Anna's Archive", url: "https://annas-archive.gl/", shortDesc: "Livres gratuits", fullDesc: "bibliothèque livres gratuits pdf epub" },
-                { name: "Z-Library", url: "https://z-library.sk/", shortDesc: "Ebooks gratuits", fullDesc: "télécharger livres ebooks gratuits" },
+                { name: "Weeb Central", url: "https://weebcentral.com/", shortDesc: "Scans Webtoon", fullDesc: "webtoon manga scanlation" },
+                { name: "Webtoon XYZ", url: "https://www.webtoon.xyz/", shortDesc: "Webtoons en ligne", fullDesc: "lire webtoon en ligne" },
+                { name: "Toonily", url: "https://toonily.com/", shortDesc: "Webtoons EN", fullDesc: "webtoon anglais traduit" },
                 { name: "Internet Archive", url: "https://archive.org/details/books", shortDesc: "Bibliothèque mondiale", fullDesc: "livres anciens gratuits bibliothèque mondiale" },
-                { name: "Bookys (Ebooks)", url: "https://www6.bookys-ebooks.com/", shortDesc: "Ebooks divers", fullDesc: "trouver ebooks livres numériques télécharger" },
                 { name: "Wikisource", url: "https://fr.wikisource.org/wiki/Wikisource:Accueil", shortDesc: "Textes libres", fullDesc: "bibliothèque textes libres gratuits enrichir wikimedia" },
                 { name: "Gutenberg", url: "https://www.gutenberg.org/", shortDesc: "Livres classiques", fullDesc: "70000 livres classiques gratuits" },
-                { name: "PDF Drive", url: "https://pdfdrive.com/", shortDesc: "PDF gratuits", fullDesc: "téléchargements pdf gratuits ebooks" },
-                { name: "LKZ Peuple", url: "https://www.lkzpeuple.fr/", shortDesc: "Matchs en direct", fullDesc: "streaming direct match foot rugby tennis basket gratuit" }
+                { name: "Z-Library", url: "https://z-library.sk/", shortDesc: "Ebooks gratuits", fullDesc: "télécharger livres ebooks gratuits" },
+                { name: "Bookys (Ebooks)", url: "https://www6.bookys-ebooks.com/", shortDesc: "Ebooks divers", fullDesc: "trouver ebooks livres numériques télécharger" },
+                { name: "PDF Drive", url: "https://pdfdrive.com/", shortDesc: "PDF gratuits", fullDesc: "téléchargements pdf gratuits ebooks" }
             ]},
             { category: "Musique", icon: "🎵", filterText: "Musique", title: "Musique & Chill", tools: [
-                { name: "Chillhop", url: "https://chillhop.com/", shortDesc: "Rap / Chill", fullDesc: "musique rap chill lofi étudier" },
                 { name: "Lofi Cafe", url: "https://www.lofi.cafe/", shortDesc: "Détente Lofi", fullDesc: "musique lofi café détente" },
                 { name: "Cityhop", url: "https://www.cityhop.cafe/", shortDesc: "Ambiance conduite", fullDesc: "musique conduite ville ambiance" },
                 { name: "Rainy Mood", url: "https://www.rainymood.com/", shortDesc: "Bruit de pluie", fullDesc: "bruit pluie relaxation dormir" },
                 { name: "Balade Japon", url: "https://thatguyedd.github.io/", shortDesc: "Walk Japonais", fullDesc: "balade japon ambiance musique asie" },
-                { name: "Flowfi", url: "https://www.flowfi.app/", shortDesc: "Timer concentration", fullDesc: "musique concentration fond d'écran timer pomodoro" },
                 { name: "Radio Garden", url: "https://radio.garden/", shortDesc: "Radios du monde", fullDesc: "écouter station radio monde globe terrestre" },
                 { name: "AniPlaylist", url: "https://aniplaylist.com/", shortDesc: "Musiques Animes", fullDesc: "trouver chansons animes spotify apple music deezer" }
             ]},
             { category: "Images", icon: "🖼️", filterText: "Images", title: "Images & Émojis", tools: [
-                { name: "Émojis Nitro", url: "https://imageclipboard.com/", shortDesc: "Emojis Discord", fullDesc: "emoji nitro discord gratuit" },
-                { name: "Emojipedia", url: "https://emojipedia.org/symbols", shortDesc: "Symboles/Emojis", fullDesc: "signes symboles emoji copier coller" },
-                { name: "Reverse Image", url: "https://saucenao.com/", shortDesc: "Trouver la source", fullDesc: "trouver source image reverse search" },
-                { name: "Iconify", url: "https://icon-sets.iconify.design/", shortDesc: "Icônes SVG", fullDesc: "bibliothèque massive icônes svg sets" },
-                { name: "Icon-Icons", url: "https://icon-icons.com/fr/", shortDesc: "Icônes .ico", fullDesc: "bibliothèque icônes ico" },
-                { name: "IconsDB", url: "https://www.iconsdb.com/", shortDesc: "Icônes .png", fullDesc: "icone format ico png" },
-                { name: "Film Screens", url: "https://film-grab.com/", shortDesc: "Screens HD Films", fullDesc: "capture écran film cinéma hd" },
-                { name: "GIF to Émoji", url: "https://www.animgifmoji.com/", shortDesc: "GIF en sticker", fullDesc: "transformer gif en emoji sticker" },
-                { name: "Image to Pixel Art", url: "https://pixel-converter.ameniwa.com/", shortDesc: "Convertir pixel", fullDesc: "convertir image pixel art retro" },
-                { name: "SafeBooru", url: "https://safebooru.org/", shortDesc: "Images Anime Safe", fullDesc: "recherche image anime manga safe" },
-                { name: "MoshPro", url: "https://moshpro.app/", shortDesc: "Effets Glitch", fullDesc: "effet glitch image lumineux photomosh" },
+                { name: "Photopea", url: "https://www.photopea.com/", shortDesc: "Photoshop gratuit", fullDesc: "photoshop gratuit navigateur retouche image" },
                 { name: "Cleanup", url: "https://cleanup.pictures/", shortDesc: "Supprimer objet", fullDesc: "supprimer objet personne image" },
                 { name: "Remove.bg", url: "https://www.remove.bg/", shortDesc: "Enlever fond", fullDesc: "enlever fond photo transparent" },
-                { name: "Waifu2x", url: "https://unlimited.waifu2x.net/", shortDesc: "Upscale Image", fullDesc: "agrandir image augmenter résolution upscale" },
-                { name: "Photopea", url: "https://www.photopea.com/", shortDesc: "Photoshop gratuit", fullDesc: "photoshop gratuit navigateur retouche image" },
-                { name: "Squoosh", url: "https://squoosh.app/", shortDesc: "Compresser image", fullDesc: "compresser gratuitement n'importe quelle image" },
                 { name: "Canva BG Vidéo", url: "https://www.canva.com/features/video-background-remover/", shortDesc: "Suppr. fond vidéo", fullDesc: "supprimer arrière plan vidéo canva unscreen" },
-                { name: "ThisAnimeDoesNotExist", url: "https://thisanimedoesnotexist.ai/", shortDesc: "Images IA Anime", fullDesc: "images animes mangas générées ia" },
+                { name: "Waifu2x", url: "https://unlimited.waifu2x.net/", shortDesc: "Upscale Image", fullDesc: "agrandir image augmenter résolution upscale" },
+                { name: "Squoosh", url: "https://squoosh.app/", shortDesc: "Compresser image", fullDesc: "compresser gratuitement n'importe quelle image" },
+                { name: "Image to Pixel Art", url: "https://pixel-converter.ameniwa.com/", shortDesc: "Convertir pixel", fullDesc: "convertir image pixel art retro" },
+                { name: "Reverse Image", url: "https://saucenao.com/", shortDesc: "Trouver la source", fullDesc: "trouver source image reverse search" },
+                { name: "Film Screens", url: "https://film-grab.com/", shortDesc: "Screens HD Films", fullDesc: "capture écran film cinéma hd" },
+                { name: "SafeBooru", url: "https://safebooru.org/", shortDesc: "Images Anime Safe", fullDesc: "recherche image anime manga safe" },
+                { name: "Émojis Nitro", url: "https://imageclipboard.com/", shortDesc: "Emojis Discord", fullDesc: "emoji nitro discord gratuit" },
+                { name: "Emojipedia", url: "https://emojipedia.org/symbols", shortDesc: "Symboles/Emojis", fullDesc: "signes symboles emoji copier coller" },
+                { name: "GIF to Émoji", url: "https://www.animgifmoji.com/", shortDesc: "GIF en sticker", fullDesc: "transformer gif en emoji sticker" },
                 { name: "Topsters", url: "https://topsters.org/", shortDesc: "Créer des tops", fullDesc: "créer topsters top image collage favoris carré musique film jeux" },
-                { name: "Free Vintage Illus.", url: "https://freevintageillustrations.com/illustrations", shortDesc: "Art rétro libre", fullDesc: "illustrations vintage domaine public gratuites rétro art classique gravures" },
                 { name: "Another Graphic", url: "https://anothergraphic.org/", shortDesc: "Design & typo", fullDesc: "archive design graphique typographie inspiration créative œuvres choisies" },
                 { name: "Inspiration Artistique", url: "https://www.are.na/consumer-aesthetics-research-institute/channels", shortDesc: "Moodboard design", fullDesc: "inspiration design artistique moodboard" }
             ]},
             { category: "Hébergement", icon: "☁️", filterText: "Hébergement", title: "Hébergement & Upload", tools: [
+                { name: "Send.now", url: "https://send.now/", shortDesc: "Partager fichiers et dossiers", fullDesc: "Envoyer des fichiers ou dossiers par lien avec mot de passe et expiration facultatifs" },
                 { name: "file.cafe", url: "https://file.cafe/", shortDesc: "Partager des fichiers lourds", fullDesc: "héberger et partager des fichiers par lien sans inscription, jusqu’à 20 Go par fichier avec suppression automatique après 7 jours et protection par mot de passe" },
-                { name: "Zupimages", url: "https://www.zupimages.net/", shortDesc: "Héberger image", fullDesc: "héberger image en ligne" },
-                { name: "ImgBB", url: "https://imgbb.com/", shortDesc: "Upload image", fullDesc: "upload image gratuit" },
+                { name: "File.io", url: "https://file.io", shortDesc: "Fichier éphémère", fullDesc: "partager fichiers auto suppression" },
+                { name: "GoFile", url: "https://gofile.io/", shortDesc: "Stockage gratuit", fullDesc: "stockage fichier gratuit" },
                 { name: "Catbox", url: "https://catbox.moe/", shortDesc: "Fichiers lourds", fullDesc: "héberger fichier lourd 200mb" },
                 { name: "Hexload", url: "https://hexload.com/", shortDesc: "Envoi cloud", fullDesc: "envoyer fichier cloud" },
-                { name: "GoFile", url: "https://gofile.io/", shortDesc: "Stockage gratuit", fullDesc: "stockage fichier gratuit" },
-                { name: "FileDitch", url: "https://new.fileditch.com/", shortDesc: "Upload rapide", fullDesc: "upload rapide fichier" },
-                { name: "Streamtape", url: "https://streamtape.com/", shortDesc: "Héberger vidéo", fullDesc: "héberger vidéo streaming" },
-                { name: "Media.cm", url: "https://media.cm/?op=upload_file", shortDesc: "Upload vidéo", fullDesc: "upload vidéo" },
                 { name: "Google Drive", url: "https://drive.google.com/drive/starred", shortDesc: "Mes favoris", fullDesc: "mes fichiers favoris google drive" },
-                { name: "File.io", url: "https://file.io", shortDesc: "Fichier éphémère", fullDesc: "partager fichiers auto suppression" },
-                { name: "Img.fish", url: "https://img.fish/", shortDesc: "Upload multi-médias", fullDesc: "héberger uploader image vidéo audio simple" }
+                { name: "Zupimages", url: "https://www.zupimages.net/", shortDesc: "Héberger image", fullDesc: "héberger image en ligne" },
+                { name: "ImgBB", url: "https://imgbb.com/", shortDesc: "Upload image", fullDesc: "upload image gratuit" },
+                { name: "Img.fish", url: "https://img.fish/", shortDesc: "Upload multi-médias", fullDesc: "héberger uploader image vidéo audio simple" },
+                { name: "Streamtape", url: "https://streamtape.com/", shortDesc: "Héberger vidéo", fullDesc: "héberger vidéo streaming" }
             ]},
             { category: "Notes", icon: "📝", filterText: "Notes", title: "Notes & Outils Texte", tools: [
                 { name: "Notepad Online", url: "https://notepad-online.com/fr/", shortDesc: "Sauvegarde auto", fullDesc: "bloc note en ligne rapide sauvegarde automatique navigateur" },
-                { name: "Pastebin", url: "https://pastebin.com/", shortDesc: "Partager texte", fullDesc: "partager texte code" },
+                { name: "Fileverse", url: "https://docs.fileverse.io/document/edZTq25hVnTuzW14TjpSRa", shortDesc: "Doc partagé", fullDesc: "document texte partagé en ligne collaboration" },
                 { name: "Rentry", url: "https://rentry.co/", shortDesc: "Page Markdown", fullDesc: "créer page web simple markdown" },
+                { name: "Pastebin", url: "https://pastebin.com/", shortDesc: "Partager texte", fullDesc: "partager texte code" },
                 { name: "Katb.in", url: "https://katb.in/", shortDesc: "Coller texte", fullDesc: "coller texte partager" },
                 { name: "Paste FMHY", url: "https://pastes.fmhy.net/", shortDesc: "Pasteboard", fullDesc: "pasteboard texte" },
                 { name: "TxtBin", url: "https://txtbin.org/", shortDesc: "Texte chiffré", fullDesc: "message chiffré crypté" },
                 { name: "Privnote", url: "https://privnote.com/", shortDesc: "Auto-destruction", fullDesc: "message auto destructible secret" },
                 { name: "Itty Bitty", url: "https://itty.bitty.site/edit", shortDesc: "Lien miniature", fullDesc: "créer lien miniature message" },
                 { name: "Online Text Tools", url: "https://onlinetexttools.com/#tools", shortDesc: "Outils texte", fullDesc: "outils manipulation texte majuscule minuscule" },
-                { name: "Text Cleanr", url: "https://www.textcleanr.com/", shortDesc: "Nettoyer formatage", fullDesc: "nettoyer formatage texte copié" },
-                { name: "Fileverse", url: "https://docs.fileverse.io/document/edZTq25hVnTuzW14TjpSRa", shortDesc: "Doc partagé", fullDesc: "document texte partagé en ligne collaboration" }
+                { name: "Text Cleanr", url: "https://www.textcleanr.com/", shortDesc: "Nettoyer formatage", fullDesc: "nettoyer formatage texte copié" }
             ]},
             { category: "Software", icon: "💻", filterText: "Software", title: "Software & Sécurité", tools: [
-                { name: "Block Spotify Ads", url: "https://github.com/mrpond/BlockTheSpot", shortDesc: "Enlever pubs Spotify", fullDesc: "bloquer publicité spotify pc" },
-                { name: "Spotify Backup", url: "http://www.spotmybackup.com/", shortDesc: "Sauvegarder playlists", fullDesc: "sauvegarder playlist spotify" },
                 { name: "VirusTotal", url: "https://www.virustotal.com/gui/home/upload", shortDesc: "Scanner fichiers", fullDesc: "analyser fichier virus malware" },
                 { name: "Local YouTube", url: "https://localtubemanager.pages.dev/", shortDesc: "YT sans compte", fullDesc: "youtube sans compte sans connexion" },
                 { name: "NoxPlayer", url: "https://fr.bignox.com/", shortDesc: "Émulateur Android", fullDesc: "émulateur android jeux applications pc" }
             ]},
             { category: "Utilitaires", icon: "🛠️", filterText: "Utilitaires", title: "Utilitaires & Conversions", tools: [
-                { name: "EPUB to PDF", url: "https://cloudconvert.com/epub-to-pdf", shortDesc: "Convertir ebook", fullDesc: "convertir ebook livre numérique" },
                 { name: "SimplePDF", url: "https://simplepdf.com/fr", shortDesc: "Éditer PDF", fullDesc: "éditer pdf modifier texte" },
                 { name: "Sejda", url: "https://www.sejda.com/fr/pdf-editor", shortDesc: "Modifier PDF", fullDesc: "modifier pdf ajouter image signature" },
+                { name: "iLovePDF", url: "https://www.ilovepdf.com", shortDesc: "Fusionner/diviser PDF", fullDesc: "fusionner et diviser pdf" },
+                { name: "EPUB to PDF", url: "https://cloudconvert.com/epub-to-pdf", shortDesc: "Convertir ebook", fullDesc: "convertir ebook livre numérique" },
                 { name: "Multi-Convertisseur", url: "https://p2r3.github.io/convert/", shortDesc: "Convertir fichiers", fullDesc: "convertir format fichier" },
                 { name: "Compressor", url: "https://8mb.video/", shortDesc: "Compresser vidéo", fullDesc: "compresser vidéo discord limite poids" },
                 { name: "DeepL", url: "https://www.deepl.com/translator", shortDesc: "Traduction IA", fullDesc: "traduire texte langue ia" },
                 { name: "Caractère Invisible", url: "https://www.ilovenote.net/tool/fr/caractere-invisible", shortDesc: "Espace vide", fullDesc: "copier caractère vide espace" },
                 { name: "Check Short URL", url: "https://checkshorturl.com/", shortDesc: "Dévoiler lien", fullDesc: "dévoiler lien raccourci url vraie destination" },
-                { name: "Speedtest", url: "https://www.speedtest.net/fr", shortDesc: "Test connexion", fullDesc: "test vitesse connexion internet débit" },
-                { name: "FFMI Calculator", url: "https://ffmicalculator.org/", shortDesc: "Masse musculaire", fullDesc: "calculer masse musculaire salle de sport" },
-                { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", shortDesc: "Calculs avancés", fullDesc: "résoudre instantanément problème maths" },
                 { name: "Archive.ph", url: "https://archive.ph/", shortDesc: "Sauvegarder page", fullDesc: "sauvegarder page web pour toujours" },
+                { name: "Speedtest", url: "https://www.speedtest.net/fr", shortDesc: "Test connexion", fullDesc: "test vitesse connexion internet débit" },
                 { name: "Downdetector", url: "https://downdetector.com/", shortDesc: "Panne de sites", fullDesc: "vérifier site web panne serveur" },
-                { name: "iLovePDF", url: "https://www.ilovepdf.com", shortDesc: "Fusionner/diviser PDF", fullDesc: "fusionner et diviser pdf" }
+                { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", shortDesc: "Calculs avancés", fullDesc: "résoudre instantanément problème maths" },
+                { name: "FFMI Calculator", url: "https://ffmicalculator.org/", shortDesc: "Masse musculaire", fullDesc: "calculer masse musculaire salle de sport" }
             ]},
             { category: "Gaming", icon: "🎮", filterText: "Gaming", title: "Gaming", tools: [
-                { name: "Steam Stack", url: "https://github.com/steamnerds/userscripts", shortDesc: "Organiser Steam", fullDesc: "organiser ranger jeux steam" },
-                { name: "Steam Idle Hours", url: "https://www.youtube.com/watch?v=bYyHmRDvEPk", shortDesc: "Heures de jeu", fullDesc: "augmenter heures jeu steam idler" },
-                { name: "Steam Achievements", url: "https://www.youtube.com/watch?v=6AU34WOpD-4", shortDesc: "Débloquer succès", fullDesc: "débloquer succès steam unlocker" },
-                { name: "Pokédex Complet", url: "https://pokemon-awesome.vercel.app/pokemon", shortDesc: "Tous les Pokémon", fullDesc: "liste tous pokémon pokédex" },
-                { name: "Pokémon Gen 1", url: "https://pokemonlist.netlify.app/", shortDesc: "151 premiers", fullDesc: "pokémon première génération 151" },
-                { name: "Pokémon Cards", url: "https://www.pokellector.com/", shortDesc: "Cartes à jouer", fullDesc: "collection cartes pokemon" },
-                { name: "Minecraft Pixel Art", url: "https://www.scriptolab.com/minecraft-pixel-art-en.php", shortDesc: "Plans Minecraft", fullDesc: "générateur plan pixel art minecraft" },
+                { name: "Hordes.io", url: "https://hordes.io/", shortDesc: "MMORPG dans le navigateur", fullDesc: "Jeu de rôle multijoueur en ligne en 3D avec classes, équipement et combats" },
+                { name: "Minecraft Illimity", url: "https://www.minecraft-illimity.com/login", shortDesc: "Serveur Minecraft", fullDesc: "héberger serveur minecraft gratuitement" },
                 { name: "Sega Play Online", url: "https://sega-play.online/", shortDesc: "Émulateur Sega", fullDesc: "émulateur jeux sega en ligne" },
-                { name: "Pokeclicker", url: "https://www.pokeclicker.com/", shortDesc: "Jeu Pokémon", fullDesc: "jeu clics rapide pokémon" },
-                { name: "Roulette Knight", url: "https://kbhgames.com/game/roulette-knight", shortDesc: "Jeu en ligne", fullDesc: "jeu roulette knight" },
-                { name: "Suika Game", url: "https://suikagame.com/", shortDesc: "Jeu Suika", fullDesc: "jeu suika game" },
                 { name: "Infinite Craft", url: "https://neal.fun/infinite-craft/", shortDesc: "Mélanger éléments", fullDesc: "mélanger éléments pour en créer de nouveaux" },
                 { name: "Sandboxels", url: "https://neal.fun/sandboxels/", shortDesc: "Simulation physique", fullDesc: "jeu simulation physique sandboxels" },
-                { name: "Minecraft Illimity", url: "https://www.minecraft-illimity.com/login", shortDesc: "Serveur Minecraft", fullDesc: "héberger serveur minecraft gratuitement" },
+                { name: "Suika Game", url: "https://suikagame.com/", shortDesc: "Jeu Suika", fullDesc: "jeu suika game" },
+                { name: "Roulette Knight", url: "https://kbhgames.com/game/roulette-knight", shortDesc: "Jeu en ligne", fullDesc: "jeu roulette knight" },
+                { name: "Pokeclicker", url: "https://www.pokeclicker.com/", shortDesc: "Jeu Pokémon", fullDesc: "jeu clics rapide pokémon" },
+                { name: "Pokédex Complet", url: "https://pokemon-awesome.vercel.app/pokemon", shortDesc: "Tous les Pokémon", fullDesc: "liste tous pokémon pokédex" },
+                { name: "Pokémon Cards", url: "https://www.pokellector.com/", shortDesc: "Cartes à jouer", fullDesc: "collection cartes pokemon" },
+                { name: "Okiaimx", url: "https://okiaimx.com/", shortDesc: "Aim Trainer Valorant", fullDesc: "jeu entraînement visée aim trainer valorant fps" },
+                { name: "Steam Achievements", url: "https://www.youtube.com/watch?v=6AU34WOpD-4", shortDesc: "Débloquer succès", fullDesc: "débloquer succès steam unlocker" },
                 { name: "SteamCardExchange", url: "https://www.steamcardexchange.net/index.php?badgeprices", shortDesc: "Prix Level Up", fullDesc: "suivre coût badges steam level up" },
-                { name: "Steam.Design", url: "https://steam.design/", shortDesc: "Design profil Steam", fullDesc: "designer profil steam personnalisation" },
-                { name: "Okiaimx", url: "https://okiaimx.com/", shortDesc: "Aim Trainer Valorant", fullDesc: "jeu entraînement visée aim trainer valorant fps" }
-            ]},
-            { category: "Dev", icon: "⚙️", filterText: "Dev", title: "Dev, Tech & Social", tools: [
-                { name: "Deploy Your Own SaaS", url: "https://github.com/Atarity/deploy-your-own-saas", shortDesc: "Self-hosted alternatives", fullDesc: "liste services cloud auto hébergés alternatifs privacy saas" },
-                { name: "Parse.bot", url: "https://www.parse.bot/", shortDesc: "Site vers API", fullDesc: "transformer site web api scraper développeur" },
-                { name: "Social Panel", url: "https://anothersocialpanel.com/new_order", shortDesc: "Boost stats", fullDesc: "augmenter abonnés likes vues statistiques" }
+                { name: "Steam.Design", url: "https://steam.design/", shortDesc: "Design profil Steam", fullDesc: "designer profil steam personnalisation" }
             ]},
             { category: "GitHub", icon: "🐙", filterText: "GitHub", title: "Repos GitHub & Open Source", tools: [
-                { name: "TweetDelete", url: "https://github.com/backzso/tweetdelete/blob/main/delete-tweets.js", shortDesc: "Supprimer ses tweets en masse", fullDesc: "script JavaScript à exécuter dans la console du navigateur pour supprimer ses tweets, réponses et retweets X Twitter depuis le profil ou une archive" },
-                { name: "Complete Recent Discord Quest", url: "https://gist.github.com/aamiaa/204cd9d42013ded9faf646fae7f89fbb", shortDesc: "discord quests/quêtes", fullDesc: "débloquer les quêtes discord sans rien faire" },
-                { name: "AgebypassX", url: "https://github.com/Saganaki22/AgebypassX", shortDesc: "Contourner âge X/Twitter", fullDesc: "userscript tampermonkey contourner vérification âge twitter x débloquer contenu sensible" },
-                { name: "AutoSubSync", url: "https://github.com/denizsafak/AutoSubSync", shortDesc: "Synchroniser sous-titres", fullDesc: "synchroniser sous-titres décalés vidéo srt vtt automatique batch" },
+                { name: "Deploy Your Own SaaS", url: "https://github.com/Atarity/deploy-your-own-saas", shortDesc: "Self-hosted alternatives", fullDesc: "liste services cloud auto hébergés alternatifs privacy saas" },
                 { name: "Disbox", url: "https://github.com/DisboxApp/web", shortDesc: "Cloud illimité Discord", fullDesc: "stockage cloud illimité gratuit via discord fichiers dossiers" },
                 { name: "AlterSend", url: "https://github.com/denislupookov/altersend", shortDesc: "Transfert P2P chiffré", fullDesc: "envoyer fichiers direct appareil à appareil chiffré illimité sans cloud" },
-                { name: "PhotoCraft", url: "https://github.com/storytold/photocraft", shortDesc: "Photoshop open source", fullDesc: "éditeur photo open source photoshop calques masques psd gratuit" },
                 { name: "HatchZip", url: "https://github.com/xevrion/hatchzip", shortDesc: "Extraire les archives", fullDesc: "décompresser zip rar 7z tar extraire archives économie espace disque reprise" },
+                { name: "PhotoCraft", url: "https://github.com/storytold/photocraft", shortDesc: "Photoshop open source", fullDesc: "éditeur photo open source photoshop calques masques psd gratuit" },
+                { name: "AutoSubSync", url: "https://github.com/denizsafak/AutoSubSync", shortDesc: "Synchroniser sous-titres", fullDesc: "synchroniser sous-titres décalés vidéo srt vtt automatique batch" },
+                { name: "Block Spotify Ads", url: "https://github.com/mrpond/BlockTheSpot", shortDesc: "Enlever pubs Spotify", fullDesc: "bloquer publicité spotify pc" },
+                { name: "TweetDelete", url: "https://github.com/backzso/tweetdelete/blob/main/delete-tweets.js", shortDesc: "Supprimer ses tweets en masse", fullDesc: "script JavaScript à exécuter dans la console du navigateur pour supprimer ses tweets, réponses et retweets X Twitter depuis le profil ou une archive" },
+                { name: "AgebypassX", url: "https://github.com/Saganaki22/AgebypassX", shortDesc: "Contourner âge X/Twitter", fullDesc: "userscript tampermonkey contourner vérification âge twitter x débloquer contenu sensible" },
+                { name: "Complete Recent Discord Quest", url: "https://gist.github.com/aamiaa/204cd9d42013ded9faf646fae7f89fbb", shortDesc: "discord quests/quêtes", fullDesc: "débloquer les quêtes discord sans rien faire" },
+                { name: "Steam Stack", url: "https://github.com/steamnerds/userscripts", shortDesc: "Organiser Steam", fullDesc: "organiser ranger jeux steam" }
             ]},
             { category: "IA", icon: "🧠", filterText: "IA", title: "IA & Recherche", tools: [
                 { name: "Z.AI", url: "https://chat.z.ai/", shortDesc: "IA pour coder", fullDesc: "ia ultra performante pour coder gratuite" },
@@ -634,13 +614,15 @@
                 { name: "NotebookLM", url: "https://notebooklm.google.com/notebook/f52081b7-75e1-40e5-ba1c-c577d9019d78", shortDesc: "Résumer vidéos/livres", fullDesc: "résumer vidéos/livres ia google" }
             ]},
             { category: "Divers", icon: "🗂️", filterText: "Divers", title: "Divers & Curiosités", tools: [
-                { name: "Palmarès Exécutions", url: "https://web.archive.org/web/20151024173003/http://guillotine.voila.net:80/Palmares1871_1977.html", shortDesc: "Histoire France", fullDesc: "histoire france exécution capitale" },
-                { name: "Jeux de Géographie", url: "https://world-geography-games.com/world.html", shortDesc: "Apprendre cartes", fullDesc: "apprendre géographie pays carte" },
+                { name: "MangaCodex", url: "https://mangacodex.com/", shortDesc: "Stats & Ventes Manga", fullDesc: "classement oricon ventes manga dvd blu-ray statistiques auteurs" },
                 { name: "One Piece World Map", url: "https://thelibraryofohara.com/onepieceworldmap/", shortDesc: "Carte interactive One Piece", fullDesc: "carte interactive univers one piece monde géographie îles" },
-                { name: "Age Timer", url: "https://jacky-liang.github.io/age-timer/", shortDesc: "Chronomètre de vie", fullDesc: "chronomètre âge temps passé vie" },
-                { name: "Locomass", url: "https://grantkot.com/ll/", shortDesc: "Simulation physique", fullDesc: "simulation physique masse chaîne" },
+                { name: "Jeux de Géographie", url: "https://world-geography-games.com/world.html", shortDesc: "Apprendre cartes", fullDesc: "apprendre géographie pays carte" },
                 { name: "Jetpunk", url: "https://www.jetpunk.com/quizzes/pays-du-monde", shortDesc: "Quiz pays du monde", fullDesc: "quiz pays géographie monde" },
-                { name: "Démineur Expert", url: "https://demineur.nhtdev.com/fr/play/expert#level-2", shortDesc: "Jeu Démineur", fullDesc: "démineur mode expert" }
+                { name: "Démineur Expert", url: "https://demineur.nhtdev.com/fr/play/expert#level-2", shortDesc: "Jeu Démineur", fullDesc: "démineur mode expert" },
+                { name: "Locomass", url: "https://grantkot.com/ll/", shortDesc: "Simulation physique", fullDesc: "simulation physique masse chaîne" },
+                { name: "Age Timer", url: "https://jacky-liang.github.io/age-timer/", shortDesc: "Chronomètre de vie", fullDesc: "chronomètre âge temps passé vie" },
+                { name: "Palmarès Exécutions", url: "https://web.archive.org/web/20151024173003/http://guillotine.voila.net:80/Palmares1871_1977.html", shortDesc: "Histoire France", fullDesc: "histoire france exécution capitale" },
+                { name: "Social Panel", url: "https://anothersocialpanel.com/new_order", shortDesc: "Boost stats", fullDesc: "augmenter abonnés likes vues statistiques" }
             ]}
         ];
 
@@ -649,6 +631,10 @@
         // ==========================================
         const state = { filter: 'all', words: [] };
         const FAVORITES_KEY = 'toolboxFavorites';
+        const FAVORITE_URL_REPLACEMENTS = new Map([
+            ["https://videodler.com/fr/fetch", "https://ssstwitter.com/fr"],
+            ["https://videodler.com/fr", "https://ssstwitter.com/fr"]
+        ]);
         const COLLAPSED_KEY = 'toolboxCollapsed';
         const COMPACT_KEY = 'toolboxCompact';
         const storageStatus = document.getElementById('storageStatus');
@@ -688,7 +674,7 @@
                     if (!Array.isArray(entries) || entries.some(entry => typeof entry !== 'string')) {
                         throw new Error('Liste invalide');
                     }
-                    value = new Set(entries);
+                    value = new Set(key === FAVORITES_KEY ? entries.map(url => FAVORITE_URL_REPLACEMENTS.get(url) ?? url) : entries);
                 }
                 invalidPreferences.delete(key);
             } catch {
@@ -781,7 +767,7 @@
             return `
                 <div class="featured-card" data-url="${esc(t.url)}" data-categories="${esc(t.categories.join(','))}" data-search="${esc(search)}">
                     <a href="${safeHref(t.url)}" target="_blank" rel="noopener noreferrer" class="featured-link">
-                        <img src="${faviconURLHQ(t.imgDomain)}" alt="" class="featured-icon" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        <img src="${t.imgSrc || faviconURLHQ(t.imgDomain)}" alt="" class="featured-icon" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                         <div class="featured-text">
                             <div class="featured-title">${esc(t.name)}</div>
                             <div class="featured-desc">${esc(t.desc)}</div>
@@ -801,7 +787,7 @@
         function toolCardHTML(t, cat, id) {
             const search = normalize(`${t.name} ${t.shortDesc} ${t.fullDesc} ${cat.category} ${cat.title}`);
             return `
-                <div class="tool-card-wrapper" data-url="${esc(t.url)}" data-search="${esc(search)}">
+                <div class="tool-card-wrapper${t.paid ? " paid-tool" : ""}" data-url="${esc(t.url)}" data-search="${esc(search)}">
                     <a href="${safeHref(t.url)}" target="_blank" rel="noopener noreferrer" class="tool-card" aria-describedby="${id}">
                         <img src="${repoAvatar(t.url) || faviconURL(getDomain(t.url))}" alt="" class="tool-icon" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                         <div class="tool-info">
