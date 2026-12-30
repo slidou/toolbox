@@ -66,10 +66,7 @@
             letter-spacing: 2px;
         }
 
-        #saveBtn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+        #saveBtn, #compactBtn {
             padding: 10px 15px;
             border-radius: 20px;
             border: 1px solid var(--border);
@@ -82,10 +79,59 @@
             z-index: 1000;
             transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
         }
-        #saveBtn:hover {
+        #saveBtn:hover, #compactBtn:hover {
             color: #fff;
             background: var(--surface-hover);
             border-color: var(--border-strong);
+        }
+
+        /* Vitrine personnelle, commandes hors des filtres. */
+        .toolbox-header {
+            display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+            align-items: start; gap: 20px; margin: -20px 0 20px;
+        }
+        .toolbox-header h1 { margin: 45px 0 0; grid-column: 2; grid-row: 1; }
+        .personal-sites {
+            grid-column: 1; grid-row: 1; justify-self: start;
+            width: min(100%, 440px); box-sizing: border-box;
+            padding: 12px; border: 1px solid rgba(241,196,15,.36); border-radius: 18px;
+            background: linear-gradient(120deg, rgba(241,196,15,.085), rgba(241,196,15,.025));
+            box-shadow: 0 0 24px rgba(241,196,15,.09);
+        }
+        .personal-sites h2 {
+            margin: 0 0 10px; font-size: .73rem; font-weight: 600; letter-spacing: 1.8px;
+            color: #f5d477; text-transform: uppercase; display: flex; align-items: center; gap: 8px;
+        }
+        .personal-sites h2::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #f5d477; box-shadow: 0 0 10px #e9b949; }
+        .personal-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+        .personal-link {
+            display: flex; gap: 9px; align-items: center; min-width: 0; padding: 10px;
+            border: 1px solid rgba(241,196,15,.19); border-radius: 11px;
+            color: var(--text); text-decoration: none; background: rgba(15,15,20,.48);
+            transition: background .2s, border-color .2s, box-shadow .2s;
+        }
+        .personal-link:hover { border-color: #e8c35e; background: rgba(241,196,15,.11); box-shadow: 0 0 14px rgba(241,196,15,.18); }
+        .personal-link:focus-visible { outline: 2px solid #f5d477; outline-offset: 3px; }
+        .personal-link svg { width: 25px; height: 25px; flex: 0 0 25px; color: #f5d477; }
+        .personal-link strong, .personal-link small { display: block; overflow-wrap: anywhere; }
+        .personal-link strong { font-size: .86rem; font-weight: 600; }
+        .personal-link small { color: var(--text-mid); font-size: .72rem; margin-top: 3px; }
+        .header-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        #compactBtn[aria-pressed="true"] { border-color: var(--accent-border); color: var(--text); background: var(--accent-soft); }
+        @media (max-width: 1120px) {
+            .toolbox-header { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 14px; margin: -20px 0 20px; }
+            .toolbox-header h1, .personal-sites, .header-actions { grid-column: 1; grid-row: auto; justify-self: center; }
+            .toolbox-header h1 { margin: 0; }
+            .header-actions { justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            #saveBtn, #compactBtn { padding-inline: 10px; }
+            .personal-sites { padding: 10px; }
+            .personal-link { padding: 8px; gap: 6px; min-height: 44px; }
+            .personal-link svg { width: 21px; height: 21px; flex-basis: 21px; }
+        }
+        @media (orientation: landscape) and (max-height: 480px) {
+            .toolbox-header { margin-top: 0; }
         }
 
         .search-container { max-width: 600px; margin: 0 auto 20px auto; position: relative; }
@@ -289,7 +335,7 @@
         /* Accessibilité clavier */
         .tool-card:focus-visible, .featured-link:focus-visible, .filter-btn:focus-visible,
         .fav-btn:focus-visible, .cat-toggle:focus-visible, .search-input:focus-visible,
-        #saveBtn:focus-visible, #backToTop:focus-visible {
+        #saveBtn:focus-visible, #compactBtn:focus-visible, #backToTop:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
@@ -320,7 +366,6 @@
         @media (max-width: 600px) {
             body { padding: 40px 15px 40px; }
             h1 { font-size: 2rem; letter-spacing: 1px; margin-bottom: 12px; }
-            #saveBtn { position: static; display: block; margin: 0 auto 20px; }
             #backToTop { bottom: 20px; right: 20px; width: 44px; height: 44px; }
             .filter-container { margin: 0 -15px 14px; padding: 10px 15px; }
             .featured-card { padding: 16px; gap: 8px; }
@@ -336,16 +381,29 @@
             .search-container { margin-bottom: 12px; }
         }
 
-        @media (min-width: 601px) and (max-width: 720px) and (orientation: landscape) and (max-height: 480px) {
-            #saveBtn { position: static; display: block; margin: 0 auto 12px; }
-        }
     </style>
 </head>
 <body>
 
-    <header>
+    <header class="toolbox-header">
         <h1>🧰 Toolbox</h1>
-        <button id="saveBtn" type="button" title="Télécharger une copie HTML de Toolbox">💾 Télécharger le HTML</button>
+        <nav class="personal-sites" aria-labelledby="personalSitesTitle">
+            <h2 id="personalSitesTitle">Mes sites &middot; Slidou</h2>
+            <div class="personal-links">
+                <a class="personal-link" href="https://slidou.github.io/wheel/" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="m19 2 3 2-3 2"/></svg>
+                    <span><strong>Wheel Spin</strong><small>Roue al&eacute;atoire</small></span>
+                </a>
+                <a class="personal-link" href="https://slidou.github.io/nuit-calme/" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 5c-3-3-7-3-10-2v15c4-1 7 0 10 3 3-3 6-4 10-3V3c-3-1-7-1-10 2Z"/><path d="M12 5v16"/></svg>
+                    <span><strong>Nuit Calme</strong><small>Lecture num&eacute;rique</small></span>
+                </a>
+            </div>
+        </nav>
+        <div class="header-actions" role="group" aria-label="Commandes de Toolbox">
+            <button type="button" id="compactBtn" class="compact-toggle" aria-pressed="false" title="Affichage compact (sans description courte)"><span aria-hidden="true">&#x2630;</span> Compact</button>
+            <button id="saveBtn" type="button" title="Télécharger une copie HTML de Toolbox">💾 Télécharger le HTML</button>
+        </div>
     </header>
 
     <main>
@@ -764,8 +822,7 @@
             ];
             document.getElementById('filter-container').innerHTML = filters.map(f => `
                 <button type="button" class="filter-btn" data-filter="${esc(f.filter)}" aria-pressed="false"><span aria-hidden="true">${esc(f.icon)}</span> ${esc(f.text)}</button>
-            `).join('') + `
-                <button type="button" class="filter-btn compact-toggle" aria-pressed="false" title="Affichage compact (sans description courte)"><span aria-hidden="true">🗜️</span> Compact</button>`;
+            `).join('');
         }
 
         function renderCards() {
@@ -825,7 +882,7 @@
         const filterButtons = new Map([...filterBox.querySelectorAll('[data-filter]')].map(
             button => [button.dataset.filter, button]
         ));
-        const compactButton = filterBox.querySelector('.compact-toggle');
+        const compactButton = document.getElementById('compactBtn');
         const categories = [...document.querySelectorAll('.category')].map(section => ({
             section,
             button: section.querySelector('.cat-toggle'),
